@@ -1,0 +1,54 @@
+---
+- name: Установить Apache
+  ansible.builtin.apt:
+    name: apache2
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Настроить сайт по умолчанию
+  ansible.builtin.template:
+    src: 000-default.conf.j2
+    dest: /etc/apache2/sites-available/000-default.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart Apache
+
+- name: Включить конфигурацию сайта
+  ansible.builtin.file:
+    src: /etc/apache2/sites-available/000-default.conf
+    dest: /etc/apache2/sites-enabled/000-default.conf
+    state: link
+  notify: Restart Apache
+
+- name: Создать страницу с характеристиками компьютера
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: /var/www/html/index.html
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Запустить Apache и включить автозагрузку
+  ansible.builtin.systemd_service:
+    name: apache2
+    state: started
+    enabled: true
+
+- name: Применить изменения конфигурации перед проверкой сайта
+  ansible.builtin.meta: flush_handlers
+
+- name: Проверить HTTP-ответ сайта
+  ansible.builtin.uri:
+    url: "http://{{ ansible_facts['default_ipv4']['address'] }}/"
+    status_code: 200
+    use_proxy: false
+  register: apache_check
+  until: apache_check.status == 200
+  retries: 5
+  delay: 2
+
+- name: Показать результат проверки
+  ansible.builtin.debug:
+    msg: "Сайт доступен. HTTP-статус: {{ apache_check.status }}"

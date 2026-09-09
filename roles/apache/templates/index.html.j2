@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Характеристики сервера</title>
+</head>
+<body>
+  <h1>Сервер {{ ansible_facts['hostname'] | e }}</h1>
+  <ul>
+    <li>CPU: {{ ansible_facts['processor'][2] | e }}</li>
+    <li>Количество виртуальных CPU: {{ ansible_facts['processor_vcpus'] }}</li>
+    <li>RAM: {{ ansible_facts['memtotal_mb'] }} МБ</li>
+    <li>Первый HDD ({{ apache_disk }}): {{ ansible_facts['devices'][apache_disk]['size'] }}</li>
+    <li>IP-адрес: {{ ansible_facts['default_ipv4']['address'] }}</li>
+  </ul>
+</body>
+</html>

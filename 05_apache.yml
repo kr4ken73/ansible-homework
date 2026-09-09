@@ -1,0 +1,11 @@
+---
+- name: Развернуть Apache с информацией о компьютере
+  hosts: local
+  become: true
+  gather_facts: true
+
+  vars:
+    apache_disk: sda
+
+  roles:
+    - apache

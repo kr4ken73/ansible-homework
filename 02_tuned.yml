@@ -1,0 +1,18 @@
+---
+- name: Установить и запустить tuned
+  hosts: local
+  become: true
+
+  tasks:
+    - name: Установить tuned из репозитория Ubuntu
+      ansible.builtin.apt:
+        name: tuned
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Запустить tuned и добавить в автозагрузку
+      ansible.builtin.systemd_service:
+        name: tuned
+        state: started
+        enabled: true

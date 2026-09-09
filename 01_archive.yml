@@ -1,0 +1,28 @@
+---
+- name: Скачать и распаковать архив
+  hosts: local
+  become: true
+
+  vars:
+    archive_url: "https://github.com/netology-code/sys-pattern-homework/archive/refs/heads/main.tar.gz"
+    archive_path: /tmp/netology-template.tar.gz
+    extract_path: /opt/netology-template
+
+  tasks:
+    - name: Скачать архив
+      ansible.builtin.get_url:
+        url: "{{ archive_url }}"
+        dest: "{{ archive_path }}"
+        mode: "0644"
+
+    - name: Создать папку для распаковки
+      ansible.builtin.file:
+        path: "{{ extract_path }}"
+        state: directory
+        mode: "0755"
+
+    - name: Распаковать скачанный архив
+      ansible.builtin.unarchive:
+        src: "{{ archive_path }}"
+        dest: "{{ extract_path }}"
+        remote_src: true

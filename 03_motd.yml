@@ -1,0 +1,16 @@
+---
+- name: Настроить приветствие системы
+  hosts: local
+  become: true
+
+  vars:
+    motd_message: "Добро пожаловать! Сервер находится под управлением Ansible."
+
+  tasks:
+    - name: Записать приветствие в /etc/motd
+      ansible.builtin.copy:
+        content: "{{ motd_message }}\n"
+        dest: /etc/motd
+        owner: root
+        group: root
+        mode: "0644"

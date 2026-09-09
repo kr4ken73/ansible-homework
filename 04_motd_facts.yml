@@ -1,0 +1,21 @@
+---
+- name: Настроить приветствие с характеристиками хоста
+  hosts: local
+  become: true
+  gather_facts: true
+
+  vars:
+    motd_message: |
+      Добро пожаловать!
+      Имя компьютера: {{ ansible_facts['hostname'] }}
+      IP-адрес: {{ ansible_facts['default_ipv4']['address'] }}
+      Хорошего дня, системный администратор!
+
+  tasks:
+    - name: Записать приветствие в /etc/motd
+      ansible.builtin.copy:
+        content: "{{ motd_message }}"
+        dest: /etc/motd
+        owner: root
+        group: root
+        mode: "0644"
