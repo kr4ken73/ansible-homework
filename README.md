@@ -66,3 +66,9 @@ web_internal_ips = ["10.130.0.3", "10.130.0.6"]
 ### Проверка состояния серверов
 
 ![Оба сервера HEALTHY](img/healthy.png)
+
+### Проверка в консоли Yandex Cloud
+
+![Балансировщик Active](img/console-balancer-active.png)
+
+![Оба сервера Healthy](img/console-targets-healthy.png)
